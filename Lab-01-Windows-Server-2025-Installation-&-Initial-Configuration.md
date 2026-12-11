@@ -222,20 +222,7 @@ For this lab, I configured the server's date, time, and time zone according to t
 
 After completing the initial setup, I reviewed the server configuration to ensure that the changes had been applied successfully.
 
-The following commands were used for basic verification.
-
-**Verify hostname:**
-
-```cmd
-hostname
-```
-
-<img width="367" height="91" alt="hostname" src="https://github.com/user-attachments/assets/e25e4790-8fc4-4a17-8457-e3c8663bdcf5" />
-
-
-.
-
-
+The following command was used for basic verification.
 
 **Verify system information:**
 
