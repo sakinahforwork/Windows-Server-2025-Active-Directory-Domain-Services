@@ -60,6 +60,10 @@ Active Directory relies heavily on DNS to locate domain controllers and other do
 7. Configure the Preferred DNS Server using the Domain Controller's IP address.
 8. Click **OK** to save the configuration.
 
+<img width="683" height="422" alt="1 Set-DNS" src="https://github.com/user-attachments/assets/d33be94b-229c-45d8-b451-8a1b38b7093a" />
+
+
+
 ### Step 2: Verify Network Connectivity
 
 After configuring DNS, verify that the client machine can communicate with the Domain Controller.
@@ -70,12 +74,16 @@ Open Command Prompt and execute:
 ipconfig /all
 ```
 
+<img width="959" height="537" alt="3 Ping-and-check-ipconfig" src="https://github.com/user-attachments/assets/2518c261-ebc2-42b7-87b8-49e217f91296" />
+
+
+
 Check the following information:
 
-- IPv4 Address: The client's assigned IP address.
-- Subnet Mask: The network subnet configuration.
-- Default Gateway: The network gateway, if applicable.
-- DNS Servers: Should point to the Domain Controller's IP address.
+- IPv4 Address: 192.168.10.100 .
+- Subnet Mask: 255.255.255.0 .
+- Default Gateway: 192.168.10.1 .
+- DNS Servers: 192.168.10.10 .
 
 Next, test connectivity to the Domain Controller:
 
@@ -89,13 +97,17 @@ To verify domain name resolution, execute:
 nslookup homelab.local
 ```
 
+<img width="956" height="490" alt="4 nslookup-time-out" src="https://github.com/user-attachments/assets/14b5ce7d-f8c0-45bf-8ee0-830bb8ffa606" />
+
+
+
 Ensure that the client can resolve the domain name correctly.
 
 ### Step 3: Open System Properties
 
 1. Right-click the **Start** button.
 2. Select **System**.
-3. Navigate to **Advanced system settings**.
+3. Navigate to **Domain or workgroup** (The blue link).
 4. Under the Computer Name tab, click **Change**.
 
 Alternatively, use the following command:
@@ -122,13 +134,18 @@ homelab.local
 
 4. Click **OK** to proceed.
 
+
+<img width="959" height="497" alt="5 Change-pc-name-and-domain" src="https://github.com/user-attachments/assets/13db7312-b819-4cb8-814c-0e0f677e5d85" />
+
+
+<img width="959" height="494" alt="6 Change-pc-name-and-domain2" src="https://github.com/user-attachments/assets/249b6a76-e613-403f-924b-cdc62bdb400d" />
+
+
 ### Step 5: Authenticate Using Domain Credentials
 
 Windows will prompt for credentials authorized to join computers to the domain.
 
 Enter the appropriate domain administrator credentials.
-
-For example:
 
 ```text
 Username: HOMELAB\Administrator
@@ -138,6 +155,10 @@ Password: ********
 Click **OK**.
 
 If the credentials are valid and the client can communicate with the Domain Controller, Windows should display a welcome message confirming that the computer has successfully joined the domain.
+
+
+<img width="959" height="488" alt="7 Succesfully added" src="https://github.com/user-attachments/assets/ac78bc59-3599-4f76-9ffc-7ccd25fc1c51" />
+
 
 Click **OK** and restart the client machine when prompted.
 
@@ -187,7 +208,11 @@ On the Domain Controller:
 5. Navigate to the **Computers** container.
 6. Locate the newly joined client computer.
 
-The client machine should appear in the Computers container unless it was joined to a different Organizational Unit (OU).
+The client machine should appear in the Computers container.
+
+
+<img width="959" height="485" alt="8 verify-pc-in-server" src="https://github.com/user-attachments/assets/25e3e374-19b0-4bfb-bff0-07ba15144f0d" />
+
 
 ## 5. Troubleshooting and Common Issues
 
