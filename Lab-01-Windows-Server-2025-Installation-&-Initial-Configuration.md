@@ -27,14 +27,15 @@ The main objectives of this project are:
 | Component | Configuration |
 |---|---|
 | Operating System | Windows Server 2025 |
-| Edition | [Standard] |
+| Edition | Standard |
 | Installation Type | Desktop Experience |
 | Environment | Hyper-V (Virtual Machine) |
 | Server Role | Domain Controller Server |
 | Network Configuration | Static IPv4 |
 | Management Tool | Server Manager |
 
-*Note: Update the specifications above according to your actual lab environment.*
+
+---
 
 ## 4. Initial Server Configuration
 
@@ -53,9 +54,14 @@ It provides access to server information, configuration settings, administrative
 3. Navigate to the Local Server section.
 4. Review the current server properties.
 
-**Screenshot:**
 
-![Server Manager Dashboard](screenshots/01-server-manager-dashboard.png)
+<img width="959" height="489" alt="1 Open-Server-Manager-App" src="https://github.com/user-attachments/assets/8ec1f8c0-7d92-48b6-a657-fedc586f76b6" />
+
+
+.
+
+<img width="764" height="356" alt="2 Choose-local-server-or-configure-this-local-server" src="https://github.com/user-attachments/assets/031c8edf-3f67-4c9d-acbd-263677bdad42" />
+
 
 ### Step 2 – Change Server Hostname
 
@@ -75,34 +81,42 @@ A proper hostname makes it easier to identify and manage servers, particularly w
 
 **New Hostname:** `DC01`
 
-**Screenshot:**
+.
 
-![Change Server Hostname](screenshots/02-server-hostname.png)
 
-### Step 3 – Configure Date, Time and Time Zone
+<img width="959" height="492" alt="7 hostname" src="https://github.com/user-attachments/assets/64286a08-6e41-4bd5-a14e-8503af3f78ab" />
 
-Correct date and time configuration is important for server administration.
 
-Incorrect time settings can cause authentication issues, event log inconsistencies, and problems with communication between network devices.
 
-For this lab, I configured the server's date, time, and time zone according to the intended lab environment.
+.
+
+### Step 3 – Install Windows Updates
+
+After completing the initial server configuration, I checked for and installed available Windows updates.
+
+Keeping the operating system updated is an important system administration practice because updates provide security patches, bug fixes, and reliability improvements.
 
 **Procedure:**
 
 1. Open Settings.
-2. Navigate to Time & Language.
-3. Select Date & Time.
-4. Verify the current date and time.
-5. Configure the appropriate time zone.
-6. Adjust the date and time if necessary.
-7. Verify that the settings are correct.
+2. Navigate to Windows Update.
+3. Click Check for updates.
+4. Allow Windows to search for available updates.
+5. Download and install the available updates.
+6. Restart the server if required.
+7. Check Windows Update again to verify the update status.
 
-**Time Zone:** `(UTC+08:00) Kuala Lumpur, Singapore`
+.
 
-**Screenshot:**
 
-![Date and Time Configuration](screenshots/03-date-time-configuration.png)
 
+<img width="378" height="406" alt="8 windows-update" src="https://github.com/user-attachments/assets/18f9b14c-45ca-490a-8bd3-0e5109117f7c" />
+
+
+
+
+.
+   
 ### Step 4 – Configure Static IP Address
 
 A static IP address was configured to provide the server with a consistent network identity.
@@ -138,6 +152,15 @@ This is particularly important when configuring servers that provide network ser
 
 I choose 127.0.0.1 for my preferred DNS because it is the standard IPv4 loopback address (often called localhost) that points right back to the computer which is the server.
 
+.
+
+
+<img width="959" height="500" alt="6 Setup-ip" src="https://github.com/user-attachments/assets/e58bb93a-470c-4923-85e5-1726cdf42943" />
+
+
+
+.
+
 **Verification:**
 
 Open Command Prompt and execute:
@@ -153,29 +176,47 @@ Verify that:
 - DHCP is disabled for the manually configured adapter.
 - The DNS server configuration is correct.
 
-**Screenshot:**
+.
 
-![Static IP Configuration](screenshots/04-static-ip-configuration.png)
+<img width="592" height="417" alt="5 Check-all-the-info" src="https://github.com/user-attachments/assets/4cdb5788-acdc-4ee7-b74c-c64bd5609ba7" />
 
-### Step 5 – Install Windows Updates
 
-After completing the initial server configuration, I checked for and installed available Windows updates.
+.
 
-Keeping the operating system updated is an important system administration practice because updates provide security patches, bug fixes, and reliability improvements.
+
+
+### Step 5 – Configure Date, Time and Time Zone
+
+Correct date and time configuration is important for server administration.
+
+Incorrect time settings can cause authentication issues, event log inconsistencies, and problems with communication between network devices.
+
+For this lab, I configured the server's date, time, and time zone according to the intended lab environment.
 
 **Procedure:**
 
 1. Open Settings.
-2. Navigate to Windows Update.
-3. Click Check for updates.
-4. Allow Windows to search for available updates.
-5. Download and install the available updates.
-6. Restart the server if required.
-7. Check Windows Update again to verify the update status.
+2. Navigate to Time & Language.
+3. Select Date & Time.
+4. Verify the current date and time.
+5. Configure the appropriate time zone.
+6. Adjust the date and time if necessary.
+7. Verify that the settings are correct.
 
-**Screenshot:**
+**Time Zone:** `(UTC+08:00) Kuala Lumpur, Singapore`
 
-![Windows Update](screenshots/05-windows-update.png)
+.
+
+<img width="959" height="482" alt="9 time-zone" src="https://github.com/user-attachments/assets/94d8ecdc-42e0-4879-995d-f66a9d6fd398" />
+
+
+.
+
+
+
+
+
+
 
 ## 5. Final Configuration Verification
 
@@ -189,29 +230,39 @@ The following commands were used for basic verification.
 hostname
 ```
 
-**Verify IP configuration:**
+<img width="367" height="91" alt="hostname" src="https://github.com/user-attachments/assets/e25e4790-8fc4-4a17-8457-e3c8663bdcf5" />
 
-```cmd
-ipconfig /all
-```
+
+.
+
+
 
 **Verify system information:**
 
 ```cmd
 systeminfo
 ```
+.
 
-**Verify network connectivity:**
 
-```cmd
-ping YOUR_DEFAULT_GATEWAY
-```
+<img width="442" height="419" alt="systeminfo" src="https://github.com/user-attachments/assets/0385847d-1a32-46e7-95f8-781776ecd11f" />
+
+
+
+.
 
 These commands help confirm the server's identity, network configuration, operating system information, and basic network connectivity.
 
-**Screenshot:**
 
-![Final Server Configuration](screenshots/06-final-server-configuration.png)
+
+.
+
+<img width="959" height="502" alt="4 Done-updates" src="https://github.com/user-attachments/assets/c7fb59c1-eb3b-411f-a6af-67132e612e2e" />
+
+
+
+.
+
 
 ## 6. Skills Practised
 
