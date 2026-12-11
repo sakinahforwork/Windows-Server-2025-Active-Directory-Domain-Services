@@ -20,7 +20,7 @@ This repository documents my practical experience building an enterprise-style W
 3. Lab 03: User, Group, and OU Management – Structuring Organizational Units (OUs) and managing user permissions.
 4. Lab 04: Joining Client Machines to the Domain – Configuring DNS settings on Windows 11 clients and joining them to the domain.
 5. Lab 05: Group Policy Objects (GPO) Basics – Creating and applying security and desktop policies across OUs.
-(Note: Update or remove the lab links above to match your actual folder structure.)
+
 
 ⚠️ Disclaimer
 
