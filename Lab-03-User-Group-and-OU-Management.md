@@ -147,7 +147,6 @@ This structure separates users and groups based on their respective departments.
 Confirm that all Organizational Units appear correctly under the domain in ADUC.
 
 .
-<img width="959" height="487" alt="3 Create-OUs" src="https://github.com/user-attachments/assets/77963e9c-f38f-470c-95ef-9a3a3a1bdb05" />
 
 <img width="959" height="485" alt="4 Create-SubOus" src="https://github.com/user-attachments/assets/23acb369-9bdc-488d-9cbf-dd7394884305" />
 
