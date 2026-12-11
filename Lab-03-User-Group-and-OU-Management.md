@@ -68,7 +68,7 @@ The following environment was used to perform this lab.
 | Management Tool | Active Directory Users and Computers (ADUC) |
 | Virtualization | Microsoft Hyper-V |
 | Domain Name | homelab.local |
-| Network | 192.168.10.10 |
+
 
 ### Prerequisites
 
