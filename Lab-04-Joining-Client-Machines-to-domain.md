@@ -197,6 +197,11 @@ whoami
 
 After signing in with a domain account, the output should display the domain and username.
 
+<img width="639" height="503" alt="9 login-the-user" src="https://github.com/user-attachments/assets/abb7a464-15d6-41d1-8218-079328f39abc" />
+
+<img width="636" height="500" alt="10 confir," src="https://github.com/user-attachments/assets/9228e7bc-7142-4779-a3d0-6f5ae13dac3d" />
+
+
 **Method 3: Verify from Windows Server**
 
 On the Domain Controller:
