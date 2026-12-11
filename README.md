@@ -15,7 +15,7 @@ This repository documents my practical experience building an enterprise-style W
 
 📂 Lab Index
 
-1. [Lab 01: Windows Server 2025 Installation & Initial Configuration](Lab-01: Windows-Server-2025-Installation-&-Initial-Configuration.md) – Setting up the VM, static IP addressing, and server naming conventions.
+1. [Lab 01: Windows Server 2025 Installation & Initial Configuration](Lab-01-Windows-Server-2025-Installation-&-Initial-Configuration.md) – Setting up the VM, static IP addressing, and server naming conventions.
 2. Lab 02: Promoting a Domain Controller & AD DS Setup – Installing the AD DS role and creating a new forest/domain.
 3. Lab 03: User, Group, and OU Management – Structuring Organizational Units (OUs) and managing user permissions.
 4. Lab 04: Joining Client Machines to the Domain – Configuring DNS settings on Windows 11 clients and joining them to the domain.
