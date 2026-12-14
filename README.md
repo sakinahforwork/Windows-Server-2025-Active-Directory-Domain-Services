@@ -19,7 +19,7 @@ This repository documents my practical experience building an enterprise-style W
 2. [Lab 02: Promoting a Domain Controller & AD DS Setup](Lab-02-Promoting-a-Domain-Control.md) – Installing the AD DS role and creating a new forest/domain.
 3. [Lab 03: User, Group, and OU Management](Lab-03-User-Group-and-OU-Management.md) – Structuring Organizational Units (OUs) and managing user permissions.
 4. [Lab 04: Joining Client Machines to the Domain](Lab-04-Joining-Client-Machines-to-domain.md) – Configuring DNS settings on Windows 11 clients and joining them to the domain.
-5. Lab 05: Group Policy Objects (GPO) Basics – Creating and applying security and desktop policies across OUs.
+5. [Lab 05: Group Policy Objects (GPO) Basics](Lab-05-Group-Policy-Objects-(GPO).md) – Creating and applying security and desktop policies across OUs.
 
 
 ⚠️ Disclaimer
