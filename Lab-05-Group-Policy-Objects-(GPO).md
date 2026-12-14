@@ -25,7 +25,9 @@ To begin managing policies across the domain, open the Run dialog (`Win + R`) on
 ```text
 gpmc.msc
 ```
-![Open GPMC via Run](path/to/screenshot1.png)
+
+<img width="959" height="486" alt="1 Open-GPMC-using-Run" src="https://github.com/user-attachments/assets/7725917e-b6e4-47d4-8ada-29a51a5e5f2f" />
+
 
 ---
 
@@ -35,7 +37,8 @@ Once inside the **Group Policy Management** console, expand the forest (`homelab
 * **Default Policies:** `Default Domain Policy` and `Default Domain Controllers Policy` are active.
 * **Departmental OUs:** Custom Organizational Units (`Finance`, `HR`, `IT`) are properly structured to allow granular policy targeting.
 
-![GPMC Domain Overview](path/to/screenshot2.png)
+<img width="959" height="485" alt="2 GPMC-is-open" src="https://github.com/user-attachments/assets/114e486a-ee77-4a39-ba4a-ecaa0e0d8e92" />
+
 
 ---
 
@@ -46,9 +49,10 @@ Best practice is to create GPOs inside the central **Group Policy Objects** cont
 3. Enter a descriptive name for the policy (`Control Panel Restriction` and `Password Policy`) and leave **Source Starter GPO** as `(none)`.
 4. Click **OK** to create the unlinked GPOs.
 
-![Create New GPO](path/to/screenshot3.png)
-![Name Control Panel Restriction GPO](path/to/screenshot4.png)
-![Custom GPOs Created in Container](path/to/screenshot7.png)
+<img width="959" height="491" alt="4 Create-NEW-GPO" src="https://github.com/user-attachments/assets/021d363a-68bc-427e-979a-cc6f98294097" />
+
+<img width="959" height="463" alt="11 Create-Control-Panel-Restriction-GPO" src="https://github.com/user-attachments/assets/747d1d2c-3998-41ce-825c-a0692c080261" />
+
 
 ---
 
@@ -63,8 +67,9 @@ User Configuration > Policies > Administrative Templates > Control Panel
 
 > **Security Impact:** Enabling this setting removes Control Panel and Windows Settings access from the Start menu, File Explorer, and search results, preventing standard users from modifying system configurations.
 
-![Navigate to Control Panel Policy](path/to/screenshot5.png)
-![Enable Prohibit Access to Control Panel](path/to/screenshot6.png)
+<img width="513" height="419" alt="13 Enable-OK" src="https://github.com/user-attachments/assets/0d4651ea-ddb6-4af1-a3ec-d086a8f89329" />
+
+<img width="959" height="491" alt="14 Review-the-new-gpo-list" src="https://github.com/user-attachments/assets/d6e6d3e6-79a5-4981-9de7-e6fae6bba805" />
 
 ---
 
@@ -74,7 +79,8 @@ GPOs only take effect once linked to an Active Directory container matching thei
 2. Right-click the **Computers** sub-OU, select **Link an Existing GPO...**, and choose **Password Policy** (Computer Configuration scope).
 3. Right-click the **Users** sub-OU, select **Link an Existing GPO...**, and choose **Control Panel Restriction** (User Configuration scope).
 
-![GPOs Linked to HR Sub-OUs](path/to/screenshot8.png)
+<img width="959" height="484" alt="15 Policy-has-applied-to-HR-Users-and-Computers-OUS" src="https://github.com/user-attachments/assets/1916e08d-45c3-4223-bbab-c25608db126b" />
+
 
 ---
 
@@ -85,7 +91,8 @@ gpupdate /force
 ```
 Confirm that both **Computer Policy** and **User Policy** updates complete without errors.
 
-![Client Policy Refresh on Win11-Client01](path/to/screenshot9.png)
+<img width="440" height="380" alt="16 Run-GPUPDATE-TO-APPLY-IMMEDIATELY" src="https://github.com/user-attachments/assets/cd24bdf6-6dfc-4231-bbb7-315e703aaaa1" />
+
 
 ---
 
@@ -97,7 +104,8 @@ To validate that the GPO applies **only** to the targeted `HR` Organizational Un
 | **`Win11-Client01`** | `HR` (`HR > Users`) | **Emily Burn** (`emilyburn`) | `Control Panel Restriction` | **Blocked** — Displays *"Restrictions: This operation has been cancelled due to restrictions in effect on this computer."* |
 | **`Win11-Client02`** | `Finance` (`Finance > Users`) | **Maria Lim** | *None (Unrestricted)* | **Allowed** — Control Panel opens normally with full access. |
 
-![Side-by-Side Comparison HR vs Finance](path/to/screenshot10.png)
+<img width="959" height="539" alt="17 final" src="https://github.com/user-attachments/assets/60d67d9d-4c36-401c-aafc-aff2a549b1b2" />
+
 
 ---
 
