@@ -21,7 +21,9 @@ Created an internal virtual switch named LabSwitch to enable communication betwe
 <img width="959" height="157" alt="1 Create-Internal-Switch-for-Homelab" src="https://github.com/user-attachments/assets/e280843d-41f1-4322-b50d-5f0de0b251a1" />
 
 
+
 2. Assign the Gateway IP to the Host Virtual Adapter
+
 
 <img width="914" height="374" alt="2 Give the host&#39;s virtual adapter the gateway IP" src="https://github.com/user-attachments/assets/4a04f7f8-1e27-4987-80ab-88ec813c8b0a" />
 
@@ -29,12 +31,15 @@ Created an internal virtual switch named LabSwitch to enable communication betwe
 
 3. Configure NAT for Internet Access
 
+
 Create a NAT rule so VMs on the internal subnet can reach the internet through the host's physical network connection.
+
 
 <img width="959" height="272" alt="3  Create the NAT so the lab can reach the internet through the host" src="https://github.com/user-attachments/assets/701b1095-b56c-4871-9348-71b43708f666" />
 
 
 Set the network adapter for all VM's (Windows Server 2025 , Windows 11 Client)
+
 <img width="959" height="539" alt="4  Set the network adapter for every vms to labinternal" src="https://github.com/user-attachments/assets/67cf313b-0a48-4707-adb4-fe62263980b9" />
 
 
@@ -75,14 +80,14 @@ Verification & Testing: Client-Side DHCP Lease
 
 To verify that the DHCP server on the Domain Controller is properly leasing IP addresses and network settings to client machines, the following commands were run in PowerShell on a client VM:
 1. Release Current IP (ipconfig /release)
-	* What it does: Clears the client's existing IP address and forces it to give up its current network configuration.
-  *  Result: The adapter is left without an IPv4 address or Default Gateway.
+* What it does: Clears the client's existing IP address and forces it to give up its current network configuration.
+*  Result: The adapter is left without an IPv4 address or Default Gateway.
 2. Check Unassigned State (ipconfig)
-	* What it does: Displays the current network status while disconnected from DHCP.
-  * Result: Windows automatically assigns a temporary link-local (APIPA) address (169.254.244.147) because no DHCP lease is active yet.
+* What it does: Displays the current network status while disconnected from DHCP.
+* Result: Windows automatically assigns a temporary link-local (APIPA) address (169.254.244.147) because no DHCP lease is active yet.
 3. Request New IP from DHCP (ipconfig /renew)
-	* What it does: Broadcasts a request across the internal network asking the DHCP server for a new IP address lease.
-	* Result: The client successfully connects to the DHCP server and receives the configured scope settings:
+* What it does: Broadcasts a request across the internal network asking the DHCP server for a new IP address lease.
+* Result: The client successfully connects to the DHCP server and receives the configured scope settings:
 		* Connection-specific DNS Suffix: homelab.local
 		* IPv4 Address: 192.168.10.100
 		* Subnet Mask: 255.255.255.0
